@@ -1,0 +1,3109 @@
+
+
+/* ---------- 1. Variables et themes ---------- */
+:root {
+  /* Bordeaux de l'ecole, creme du papier, or des armoiries */
+  --fond: #fbf7ef;
+  --fond-2: #f2e8d8;
+  --carte: #ffffff;
+  --texte: #2a1a1e;
+  --texte-doux: #6d5b56;
+  --trait: rgba(90, 40, 45, 0.16);
+  --trait-fort: rgba(90, 40, 45, 0.34);
+  --accent: #8c1d2f;
+  --accent-2: #c9a227;
+  --nuit: #4a1019;
+  --sur-nuit: #fbf7ef;
+  --sur-nuit-doux: rgba(251, 247, 239, 0.74);
+  --quadrillage: rgba(140, 29, 47, 0.05);
+  --ombre: 0 22px 44px -30px rgba(74, 16, 25, 0.55);
+  --largeur: 1200px;
+  --police-titre: "Playfair Display", Georgia, "Times New Roman", serif;
+  --police-ui: "Poppins", "Segoe UI", Arial, sans-serif;
+  --police-texte: "Roboto", "Segoe UI", Arial, sans-serif;
+  --police-mono: "Poppins", "Segoe UI", Arial, sans-serif;
+  --courbe: cubic-bezier(0.22, 0.68, 0.2, 1);
+}
+
+/* Mode sombre : on echange le papier contre une nuit bleutee, en gardant
+   les memes accents. Le bandeau et le pied de page restent sombres. */
+[data-theme="sombre"] {
+  --fond: #1b1013;
+  --fond-2: #241519;
+  --carte: #2a181d;
+  --texte: #f7efe4;
+  --texte-doux: #c2ada6;
+  --trait: rgba(247, 239, 228, 0.16);
+  --trait-fort: rgba(247, 239, 228, 0.34);
+  --accent: #e8767f;
+  --accent-2: #e2bd55;
+  --nuit: #120a0c;
+  --sur-nuit: #f7efe4;
+  --sur-nuit-doux: rgba(247, 239, 228, 0.7);
+  --quadrillage: rgba(247, 239, 228, 0.045);
+  --ombre: 0 22px 44px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 2. Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--police-titre);
+  color: var(--texte);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); font-weight: 800; }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.8rem); font-weight: 700; }
+h3 { font-size: clamp(1.15rem, 1.7vw, 1.4rem); font-weight: 700; line-height: 1.25; }
+h4 { font-size: 1.15rem; font-weight: 600; }
+h5 { font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; }
+
+p {
+  color: var(--texte-doux);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-2);
+  color: #101a2b;
+}
+
+/* Contour visible pour la navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 300;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: top 0.2s;
+}
+
+.lien-evitement:focus {
+  top: 12px;
+  color: #fff;
+}
+
+/* Les vieux blocs de decoration du modele ne servent plus */
+.bg-decoration,
+.bg-with-icon-item,
+.bg-with-icon-item-1,
+.bg-with-icon-item-2,
+.ie-panel,
+.preloader,
+.rd-navbar-wrap {
+  display: none !important;
+}
+
+/* ---------- 3. Grille et conteneur ---------- */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bloc {
+  padding: clamp(64px, 8vw, 108px) 0;
+}
+
+/* Petit quadrillage de papier millimetre, tres discret */
+.quadrillage {
+  background-image:
+    linear-gradient(to right, var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--quadrillage) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- 4. La ligne de cote, motif signature ---------- */
+.cote {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.cote-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--trait-fort);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.cote-titre {
+  white-space: nowrap;
+}
+
+/* Le trait se deplie de gauche a droite quand la section arrive a l'ecran */
+.cote::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--trait-fort);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s var(--courbe) 0.15s;
+}
+
+.est-visible .cote::after,
+.cote.est-visible::after,
+.hero .cote::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 5. Apparition au defilement ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s var(--courbe), transform 0.75s var(--courbe);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.rv.est-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 6. En-tete ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--fond);
+  border-bottom: 1px solid var(--trait);
+  transition: box-shadow 0.25s, background 0.25s;
+}
+
+.entete.est-colle {
+  box-shadow: 0 10px 30px -24px rgba(16, 26, 43, 0.85);
+}
+
+.bandeau {
+  background: var(--nuit);
+  color: var(--sur-nuit-doux);
+  font-size: 0.78rem;
+}
+
+.bandeau .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 40px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.bandeau p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.bandeau strong {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.bandeau-liens {
+  display: flex;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.bandeau-liens a {
+  color: var(--sur-nuit);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  font-size: 0.78rem;
+}
+
+.bandeau-liens a:hover,
+.bandeau-liens a:focus {
+  border-bottom-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 84px;
+  transition: min-height 0.25s;
+}
+
+.entete.est-colle .barre {
+  min-height: 68px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--texte);
+  flex-shrink: 0;
+}
+
+.marque img {
+  height: 48px;
+  width: auto;
+  transition: height 0.25s;
+}
+
+.entete.est-colle .marque img {
+  height: 40px;
+}
+
+[data-theme="sombre"] .marque img {
+  background: #f7f2e7;
+  padding: 5px 8px;
+}
+
+.marque-texte {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  border-left: 1px solid var(--trait-fort);
+  padding-left: 12px;
+}
+
+.marque-texte strong {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.marque-texte span {
+  font-family: var(--police-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-top: 3px;
+}
+
+.nav-principal {
+  margin-left: auto;
+}
+
+.nav-principal > ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-principal a {
+  display: block;
+  padding: 10px 12px;
+  color: var(--texte);
+  text-decoration: none;
+  font-family: var(--police-titre);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-principal a:hover,
+.nav-principal a:focus {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-principal a.actif {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sous-menu */
+.nav-principal li.avec-sous-menu {
+  position: relative;
+}
+
+.nav-principal li.avec-sous-menu > a::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.sous-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  padding: 10px 0;
+  margin: 0;
+  list-style: none;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  box-shadow: var(--ombre);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.nav-principal li.avec-sous-menu:hover .sous-menu,
+.nav-principal li.avec-sous-menu:focus-within .sous-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.sous-menu a {
+  padding: 9px 18px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  border-bottom: 0;
+  border-left: 2px solid transparent;
+}
+
+.sous-menu a:hover,
+.sous-menu a:focus {
+  border-left-color: var(--accent);
+  background: var(--fond-2);
+}
+
+.outils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bouton-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--trait-fort);
+  color: var(--texte);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.bouton-icone:hover {
+  background: var(--texte);
+  color: var(--fond);
+  border-color: var(--texte);
+}
+
+.bouton-icone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Bascule clair / sombre */
+.icone-lune { display: none; }
+[data-theme="sombre"] .icone-soleil { display: none; }
+[data-theme="sombre"] .icone-lune { display: block; }
+
+.burger {
+  display: none;
+}
+
+/* Tiroir mobile */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background: rgba(10, 16, 26, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.voile.ouvert {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tiroir {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 190;
+  width: min(88vw, 380px);
+  padding: 24px;
+  background: var(--fond);
+  border-left: 1px solid var(--trait);
+  transform: translateX(100%);
+  transition: transform 0.32s var(--courbe);
+  overflow-y: auto;
+}
+
+.tiroir.ouvert {
+  transform: none;
+}
+
+.tiroir-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.tiroir-entete span {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.tiroir ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tiroir > ul > li {
+  border-bottom: 1px solid var(--trait);
+}
+
+.tiroir a {
+  display: block;
+  padding: 14px 0;
+  color: var(--texte);
+  text-decoration: none;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.tiroir a:hover,
+.tiroir a.actif {
+  color: var(--accent);
+}
+
+.tiroir .sous-liste a {
+  padding: 9px 0 9px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--texte-doux);
+  border-left: 1px solid var(--trait);
+}
+
+.tiroir-contact {
+  margin-top: 28px;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.tiroir-contact a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 0;
+  color: var(--accent);
+}
+
+/* ---------- 7. Hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  border-bottom: 1px solid var(--trait);
+  background: var(--fond);
+}
+
+.hero-texte {
+  position: relative;
+  padding: clamp(48px, 6vw, 84px) clamp(24px, 3.4vw, 56px) clamp(48px, 5vw, 72px)
+           max(24px, calc((100vw - 1200px) / 2 + 24px));
+  background-image:
+    linear-gradient(to right, var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--quadrillage) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.surtitre {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 22px;
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  max-width: 15ch;
+  letter-spacing: -0.035em;
+}
+
+.souligne {
+  color: var(--accent);
+  white-space: nowrap;
+  box-shadow: inset 0 -0.16em 0 var(--accent-2);
+}
+
+.chapeau {
+  max-width: 44ch;
+  font-size: 1.06rem;
+  margin: 0 0 34px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Boutons maison : angles droits, lettres espacees, pas de degrade */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 26px;
+  font-family: var(--police-titre);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--texte);
+  background: var(--texte);
+  color: var(--fond);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s var(--courbe);
+}
+
+.btn:hover,
+.btn:focus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-fantome {
+  background: transparent;
+  color: var(--texte);
+}
+
+.btn-fantome:hover,
+.btn-fantome:focus {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero-reperes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 46px 0 0;
+  border-top: 1px solid var(--trait-fort);
+}
+
+.hero-reperes div {
+  padding: 16px 20px 0 0;
+}
+
+.hero-reperes div + div {
+  border-left: 1px solid var(--trait);
+  padding-left: 20px;
+}
+
+.hero-reperes dt {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--texte);
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hero-reperes dd {
+  margin: 4px 0 0;
+  font-family: var(--police-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+/* Photo du campus, presentee comme une planche */
+.hero-figure {
+  position: relative;
+  margin: 0;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--fond-2);
+}
+
+.hero-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 26, 43, 0.18), rgba(16, 26, 43, 0) 40%, rgba(16, 26, 43, 0.42));
+  pointer-events: none;
+}
+
+.repere {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--sur-nuit);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.repere.hg { top: 22px; left: 22px; border-top-width: 2px; border-left-width: 2px; }
+.repere.hd { top: 22px; right: 22px; border-top-width: 2px; border-right-width: 2px; }
+.repere.bg { bottom: 22px; left: 22px; border-bottom-width: 2px; border-left-width: 2px; }
+.repere.bd { bottom: 22px; right: 22px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.hero-legende {
+  position: absolute;
+  left: 22px;
+  bottom: 58px;
+  z-index: 3;
+  padding: 10px 14px;
+  background: rgba(16, 26, 43, 0.82);
+  color: var(--sur-nuit);
+  font-family: var(--police-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* La cote verticale, deuxieme usage du motif */
+.cote-verticale {
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 250px;
+  color: var(--sur-nuit);
+}
+
+.cote-verticale .cv-trait {
+  position: relative;
+  flex: 1;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.cote-verticale .cv-trait::before,
+.cote-verticale .cv-trait::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 11px;
+  height: 1px;
+  background: currentColor;
+}
+
+.cote-verticale .cv-trait::before { top: 0; }
+.cote-verticale .cv-trait::after { bottom: 0; }
+
+.cote-verticale .cv-texte {
+  writing-mode: vertical-rl;
+  font-family: var(--police-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ---------- 8. Bandeau des chiffres ---------- */
+.chiffres {
+  background: var(--nuit);
+  color: var(--sur-nuit);
+  padding: 46px 0;
+}
+
+.chiffres .conteneur {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.chiffre {
+  padding: 6px 24px;
+  border-left: 1px solid rgba(247, 242, 231, 0.16);
+}
+
+.chiffre:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.chiffre-valeur {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  letter-spacing: -0.04em;
+  color: var(--accent-2);
+  line-height: 1;
+}
+
+.chiffre-valeur small {
+  font-size: 0.55em;
+  font-weight: 600;
+  color: var(--sur-nuit-doux);
+  letter-spacing: 0;
+}
+
+.chiffre p {
+  margin: 8px 0 0;
+  font-family: var(--police-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sur-nuit-doux);
+}
+
+/* ---------- 9. Les cycles ---------- */
+.cycles-grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.cycle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  text-decoration: none;
+  color: var(--texte);
+  transition: border-color 0.25s, transform 0.25s var(--courbe);
+}
+
+.cycle::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.35s var(--courbe);
+}
+
+.cycle:hover,
+.cycle:focus {
+  border-color: var(--trait-fort);
+  transform: translateY(-3px);
+  color: var(--texte);
+}
+
+.cycle:hover::before,
+.cycle:focus::before {
+  transform: scaleY(1);
+}
+
+.cycle-num {
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.cycle h3 {
+  margin: 34px 0 10px;
+  font-size: 1.22rem;
+}
+
+.cycle p {
+  margin: 0 0 26px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.cycle-duree {
+  font-family: var(--police-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  border-top: 1px solid var(--trait);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cycle-duree svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+
+.cycle:hover .cycle-duree svg {
+  transform: translateX(4px);
+}
+
+/* ---------- 10. A la une ---------- */
+.une-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.une-carte {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--texte);
+}
+
+.une-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--fond-2);
+  border: 1px solid var(--trait);
+}
+
+.une-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--courbe);
+}
+
+.une-carte:hover .une-img img {
+  transform: scale(1.045);
+}
+
+.une-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-family: var(--police-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.une-date::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.une-carte h3 {
+  margin: 0 0 10px;
+  font-size: 1.28rem;
+  line-height: 1.22;
+  transition: color 0.2s;
+}
+
+.une-carte:hover h3,
+.une-carte:focus h3 {
+  color: var(--accent);
+}
+
+.une-tags {
+  font-size: 0.86rem;
+  color: var(--texte-doux);
+}
+
+.une-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--trait);
+}
+
+.une-bas p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--police-titre);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texte);
+  border-bottom: 1px solid var(--trait-fort);
+  padding-bottom: 4px;
+}
+
+.lien-fleche svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s;
+}
+
+.lien-fleche:hover,
+.lien-fleche:focus {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.lien-fleche:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- 11. Partenaires ---------- */
+.partenaires {
+  border-top: 1px solid var(--trait);
+  background: var(--fond-2);
+  padding: 40px 0;
+}
+
+.bande-defilante {
+  position: relative;
+  overflow: hidden;
+  margin-top: 26px;
+  padding: 10px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.piste {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  width: max-content;
+  animation: defiler 38s linear infinite;
+}
+
+.bande-defilante:hover .piste,
+.bande-defilante:focus-within .piste {
+  animation-play-state: paused;
+}
+
+.piste a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.piste img {
+  max-height: 58px;
+  width: auto;
+  filter: grayscale(1) contrast(0.9);
+  opacity: 0.72;
+  transition: filter 0.25s, opacity 0.25s;
+}
+
+.piste a:hover img,
+.piste a:focus img {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes defiler {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 12. Pied de page ---------- */
+.pied {
+  background: var(--nuit);
+  color: var(--sur-nuit);
+  padding: 64px 0 0;
+}
+
+.pied p,
+.pied li,
+.pied dd {
+  color: var(--sur-nuit-doux);
+}
+
+.pied-grille {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+.pied-marque {
+  margin-bottom: 14px;
+}
+
+.pied-marque strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+  color: var(--sur-nuit);
+}
+
+.pied-marque span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--police-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.pied h2 {
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sur-nuit);
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(247, 242, 231, 0.18);
+}
+
+.pied ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pied li {
+  margin-bottom: 9px;
+  font-size: 0.9rem;
+}
+
+.pied a {
+  color: var(--sur-nuit-doux);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.pied a:hover,
+.pied a:focus {
+  color: var(--accent-2);
+  border-bottom-color: var(--accent-2);
+}
+
+.pied dl {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.pied dt {
+  font-family: var(--police-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 231, 0.45);
+  margin-bottom: 2px;
+}
+
+.pied dd {
+  margin: 0;
+}
+
+.pied-bas {
+  border-top: 1px solid rgba(247, 242, 231, 0.16);
+  padding: 22px 0;
+}
+
+.pied-bas .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pied-bas p {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+/* ---------- 13. Bouton retour en haut ---------- */
+/* La fleche ronde d'origine est remplacee par mon bouton carre */
+.ui-to-top {
+  display: none !important;
+}
+
+.remonter {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: var(--texte);
+  color: var(--fond);
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s;
+}
+
+.remonter.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.remonter:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.remonter svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Jauge de lecture, fine, en haut de page */
+.jauge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+/* ---------- 14. En-tete des pages interieures ---------- */
+.entete-page {
+  background: var(--nuit);
+  color: var(--sur-nuit);
+  padding: 54px 0 46px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete-page h1 {
+  color: var(--sur-nuit);
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  max-width: 22ch;
+}
+
+.entete-page .fil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-family: var(--police-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sur-nuit-doux);
+}
+
+.entete-page .fil a {
+  color: var(--sur-nuit-doux);
+  text-decoration: none;
+}
+
+.entete-page .fil a:hover {
+  color: var(--accent-2);
+}
+
+.entete-page .fil span[aria-current] {
+  color: var(--accent-2);
+}
+
+.entete-page .sous-titre {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  color: var(--sur-nuit-doux);
+  font-size: 1rem;
+}
+
+/* ---------- 15. Reprise du contenu d'origine (pages interieures) ---------- */
+.page-contenu {
+  /* le rythme vertical est deja donne par les .section d'origine */
+}
+
+.page-contenu p {
+  max-width: 74ch;
+}
+
+.page-contenu h1,
+.page-contenu h2,
+.page-contenu h3,
+.page-contenu h4 {
+  scroll-margin-top: 120px;
+}
+
+/* Les anciens titres d'accroche (h6 .head-text) deviennent des etiquettes */
+.page-contenu h6 {
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.page-contenu h6 .head-text {
+  box-shadow: none;
+}
+
+.page-contenu h5 {
+  text-align: center;
+  margin: 0 0 26px;
+}
+
+.page-contenu h5 .head-action {
+  display: inline-block;
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 0;
+  padding: 0 0 6px;
+  border-bottom: 2px solid var(--accent-2);
+  margin: 0;
+}
+
+.page-contenu table b {
+  font-weight: 600;
+}
+
+.page-contenu table b a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.84rem;
+}
+
+/* Les tableaux d'origine (frais, filieres) : lisibles, sans damier gris */
+.page-contenu table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.94rem;
+}
+
+.page-contenu table th {
+  background: var(--fond-2);
+  font-family: var(--police-titre);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--trait);
+}
+
+.page-contenu table td {
+  padding: 12px 14px;
+  border: 1px solid var(--trait);
+  color: var(--texte-doux);
+  vertical-align: top;
+}
+
+.page-contenu table h4 {
+  font-family: var(--police-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Un tableau large peut defiler horizontalement sur petit ecran */
+.tableau-defilant {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+.tableau-defilant table {
+  margin: 0;
+  width: auto;
+  min-width: 100%;
+}
+
+/* Tableau des frais : les colonnes de chiffres ne se coupent pas */
+.page-contenu table td:nth-child(n + 3) {
+  white-space: nowrap;
+}
+
+.tableau-defilant table:has(tr > td:nth-child(7)) {
+  min-width: 980px;
+}
+
+.page-contenu table tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--fond-2) 55%, transparent);
+}
+
+/* Listes a puces du modele */
+.page-contenu .list-marked {
+  list-style: none;
+  padding-left: 0;
+  margin: 18px 0;
+}
+
+.page-contenu .list-marked > li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--texte);
+}
+
+.page-contenu .list-marked > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-2);
+  transform: rotate(45deg);
+}
+
+/* Les anciens boutons du modele, alignes sur mon systeme */
+.button,
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  font-family: var(--police-titre);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--texte);
+  color: var(--fond);
+  border: 1px solid var(--texte);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.button:hover,
+.button:focus,
+.button-primary:hover,
+.button-primary:focus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.button.button-ujarak::before {
+  display: none;
+}
+
+/* Anciennes cartes de service (page d'accueil d'origine, reprises ailleurs) */
+.service {
+  background: transparent;
+  border: 1px solid var(--trait);
+  padding: 26px 22px;
+  text-align: left;
+}
+
+.service-title a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.service-title a:hover {
+  color: var(--accent);
+}
+
+.service-icon-svg svg,
+.service-icon .icon {
+  color: var(--accent);
+  width: 40px;
+  height: 40px;
+}
+
+.service-icon-shadow {
+  display: none;
+}
+
+.service-text {
+  font-size: 0.92rem;
+}
+
+.service-link {
+  font-family: var(--police-titre);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+/* Formulaires du modele */
+.page-contenu .form-input,
+.page-contenu .form-label-outside {
+  font-family: var(--police-texte);
+}
+
+.page-contenu .form-input {
+  background: var(--carte);
+  border: 1px solid var(--trait-fort);
+  color: var(--texte);
+  border-radius: 0;
+  padding: 14px 16px;
+}
+
+.page-contenu .form-wrap {
+  margin-bottom: 14px;
+}
+
+.page-contenu .form-label {
+  color: var(--texte-doux);
+}
+
+/* Onglets d'origine (page BTS) : je les remplace, mais je garde un filet */
+.nav-tabs {
+  border-bottom: 1px solid var(--trait);
+}
+
+.nav-tabs .nav-link {
+  font-family: var(--police-titre);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 12px 18px;
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link:hover {
+  color: var(--accent);
+  background: transparent;
+  border-bottom-color: var(--accent);
+}
+
+
+/* ---------- 15 bis. Briques anciennes remises au propre ---------- */
+
+/* Les titres colores a la main (rouge, vert, violet) redeviennent coherents */
+.page-contenu h2[style],
+.page-contenu h3[style],
+.page-contenu h4[style],
+.page-contenu h5[style] {
+  color: var(--texte) !important;
+}
+
+.page-contenu h2[style] a,
+.page-contenu h3[style] a,
+.page-contenu h4[style] a,
+.page-contenu h5[style] a {
+  color: var(--accent) !important;
+}
+
+/* Chiffres cles de la page Presentation */
+.box-counter-modern {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px 0;
+  border-top: 1px solid var(--trait-fort);
+}
+
+.box-counter-modern .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.box-counter-modern .counter {
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: var(--texte) !important;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 2.4rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.box-counter-modern-title {
+  margin: 8px 0 0 !important;
+  font-family: var(--police-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux) !important;
+}
+
+/* Onglets des classes preparatoires */
+.tabs-custom .nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 0;
+  margin-bottom: 26px;
+}
+
+.tabs-custom .nav-tabs .nav-item {
+  border: 0;
+  background: transparent;
+}
+
+.tabs-custom .nav-tabs .nav-link {
+  border: 1px solid var(--trait-fort);
+  padding: 11px 16px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--texte-doux);
+  background: transparent;
+}
+
+.tabs-custom .nav-tabs .nav-link.active {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
+}
+
+.tabs-custom .tab-content {
+  border-top: 1px solid var(--trait);
+  padding-top: 26px;
+}
+
+.tabs-custom .tab-pane h4 {
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* Blocs image + legende (mot du directeur, etc.) */
+.box-question {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+}
+
+.box-question-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.box-question-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--trait);
+  background: var(--fond-2);
+}
+
+.box-question-footer-link {
+  font-family: var(--police-titre);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.box-question-footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Liens de telechargement poses dans un tableau */
+.page-contenu table h5 {
+  margin: 16px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.page-contenu table h5 a {
+  color: var(--accent) !important;
+  text-decoration: none;
+  border-bottom: 1px solid var(--trait-fort);
+  padding-bottom: 2px;
+}
+
+/* Liste a etapes du modele */
+.list-features {
+  list-style: none;
+  padding: 0;
+}
+
+.list-features li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.list-features h5 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.list-features-index {
+  display: none;
+}
+
+/* Temoignages du modele */
+.testimonial {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  padding: 24px;
+  text-align: left;
+}
+
+.testimonial-quote {
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  line-height: 0.6;
+  color: var(--accent-2);
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+}
+
+.testimonial-author {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--texte) !important;
+  margin: 10px 0 2px;
+}
+
+.testimonial-cite {
+  font-family: var(--police-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.testimonial-cite a {
+  color: var(--accent) !important;
+  text-decoration: none;
+}
+
+.testimonial-img {
+  display: none;
+}
+
+/* ---------- 16. Filtre des filieres (page BTS) ---------- */
+.filtre {
+  margin: 32px 0 34px;
+  padding: 22px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+}
+
+.filtre-haut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtre-chercher {
+  position: relative;
+  flex: 1 1 320px;
+}
+
+.filtre-chercher input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background: var(--fond);
+  border: 1px solid var(--trait-fort);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 0.95rem;
+  border-radius: 0;
+}
+
+.filtre-chercher input::placeholder {
+  color: var(--texte-doux);
+}
+
+.filtre-chercher svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--texte-doux);
+  pointer-events: none;
+}
+
+.filtre-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filtre-segments button {
+  padding: 11px 18px;
+  background: transparent;
+  border: 1px solid var(--trait-fort);
+  color: var(--texte-doux);
+  font-family: var(--police-titre);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filtre-segments button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filtre-segments button[aria-pressed="true"] {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
+}
+
+.filtre-resume {
+  margin: 16px 0 0;
+  font-family: var(--police-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.filiere-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 10px;
+}
+
+.filiere {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.filiere-nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--texte);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.filiere-code {
+  font-family: var(--police-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--trait);
+  padding: 2px 7px;
+  align-self: start;
+  white-space: nowrap;
+}
+
+.filiere-bac {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--texte-doux);
+}
+
+.filiere[hidden] {
+  display: none;
+}
+
+.filiere-vide {
+  padding: 30px 0;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.filiere-vide[hidden] {
+  display: none;
+}
+
+
+/* ---------- 16 bis. Modalites et documents ---------- */
+.modalites {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 52px;
+  margin-top: 34px;
+}
+
+.modalite h3 {
+  font-family: var(--police-titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--texte);
+  border-top: 1px solid var(--trait-fort);
+  padding-top: 14px;
+  margin: 0 0 12px;
+}
+
+.modalite p {
+  font-size: 0.94rem;
+}
+
+.fichiers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fichiers li + li {
+  margin-top: 10px;
+}
+
+.fichiers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--trait);
+  padding-bottom: 3px;
+}
+
+.fichiers a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.fichiers svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 760px) {
+  .modalites {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 17. Ajustements de l'ancien contenu ---------- */
+.page-header {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.rights,
+.copyright-year {
+  font-size: 0.78rem;
+}
+
+.parallax-container,
+.parallax-content {
+  background: var(--nuit);
+}
+
+hr {
+  border-color: var(--trait);
+}
+
+/* ---------- 18. Responsive ---------- */
+@media (max-width: 1100px) {
+  .cycles-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-figure {
+    min-height: 520px;
+  }
+
+  .cote-verticale {
+    display: none;
+  }
+}
+
+@media (max-width: 992px) {
+  .nav-principal {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-texte {
+    padding: 44px 24px 40px;
+    order: 2;
+  }
+
+  .hero-figure {
+    order: 1;
+    min-height: 340px;
+  }
+
+  .hero h1 {
+    max-width: 20ch;
+  }
+
+  .chiffres .conteneur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 0;
+  }
+
+  .chiffre:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .pied-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  .bandeau .conteneur {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 24px;
+  }
+
+  .bandeau-liens {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .barre {
+    min-height: 70px;
+    gap: 12px;
+  }
+
+  .marque img {
+    height: 40px;
+  }
+
+  .marque-texte span {
+    display: none;
+  }
+
+  [data-theme="sombre"] .marque img {
+  background: #f7f2e7;
+  padding: 5px 8px;
+}
+
+.marque-texte {
+    padding-left: 10px;
+  }
+
+  .une-grille,
+  .filiere-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .cycles-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-reperes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 0;
+  }
+
+  .hero-reperes div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .une-bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pied-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .pied-bas .conteneur {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entete-page {
+    padding: 38px 0 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .chiffres .conteneur {
+    grid-template-columns: 1fr;
+  }
+
+  .chiffre {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(247, 242, 231, 0.16);
+    padding-top: 16px;
+  }
+
+  .chiffre:first-child {
+    border-top: 0;
+    padding-top: 6px;
+  }
+}
+
+/* ---------- 19. Accessibilite et mouvement reduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rv,
+  .rv.est-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cote::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .piste {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .cycle,
+  .une-carte,
+  .une-img img,
+  .btn svg,
+  .lien-fleche svg,
+  .remonter {
+    transition: none;
+  }
+}
+
+/* Mode contraste eleve : on durcit les traits */
+@media (prefers-contrast: more) {
+  :root {
+    --texte-doux: #3a4150;
+    --trait: rgba(16, 26, 43, 0.4);
+    --trait-fort: rgba(16, 26, 43, 0.6);
+  }
+}
+
+
+
+/* ---------- 20.1 Titres et etiquettes ---------- */
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.2; }
+
+h4, h5, h6 {
+  font-family: var(--police-ui);
+}
+
+/* Toutes les petites capitales restent en sans, comme sur le modele */
+.btn,
+.cote,
+.surtitre,
+.une-date,
+.cycle-num,
+.cycle-duree,
+.nav-principal a,
+.sous-menu a,
+.bandeau,
+.marque-texte span,
+.hero-reperes dd,
+.chiffre p,
+.pied h2,
+.pied dt,
+.filtre-segments button,
+.filtre-resume,
+.filiere-code,
+.page-contenu h4,
+.page-contenu h6,
+.tiroir-entete span {
+  font-family: var(--police-ui);
+}
+
+.page-contenu h5 .head-action {
+  font-family: var(--police-ui);
+}
+
+/* ---------- 20.2 En-tete ---------- */
+.entete {
+  background: var(--carte);
+  border-bottom: 1px solid var(--trait);
+}
+
+.bandeau {
+  background: var(--nuit);
+  color: var(--sur-nuit-doux);
+}
+
+.bandeau strong {
+  color: var(--accent-2);
+}
+
+.barre {
+  min-height: 92px;
+}
+
+.entete.est-colle .barre {
+  min-height: 74px;
+}
+
+.marque-texte strong {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.22rem;
+  letter-spacing: 0;
+}
+
+.marque-texte {
+  border-left: 1px solid var(--trait);
+}
+
+.marque-texte span {
+  letter-spacing: 0.16em;
+  font-size: 0.56rem;
+}
+
+/* Le bouton d'action du menu, comme le "ENQUIRE NOW" du modele */
+.entete-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--police-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+
+.entete-action:hover,
+.entete-action:focus {
+  background: var(--nuit);
+  border-color: var(--nuit);
+  color: #fff;
+}
+
+.entete-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nav-principal a {
+  letter-spacing: 0.11em;
+  font-size: 0.72rem;
+}
+
+/* ---------- 20.3 Accueil : texte, photo, carte de preinscription ---------- */
+.hero {
+  background: var(--fond);
+}
+
+.hero-texte {
+  padding: clamp(34px, 4vw, 58px) clamp(24px, 3vw, 48px) clamp(46px, 5vw, 70px)
+           max(24px, calc((100vw - 1200px) / 2 + 24px));
+  background-image: none;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin-bottom: 20px;
+  letter-spacing: -0.025em;
+}
+
+.souligne {
+  color: var(--accent);
+  box-shadow: inset 0 -0.14em 0 var(--accent-2);
+}
+
+.surtitre {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.chapeau {
+  color: var(--texte-doux);
+  font-size: 1.04rem;
+  max-width: 42ch;
+}
+
+.btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 16px 26px;
+  font-size: 0.71rem;
+}
+
+.btn:hover,
+.btn:focus {
+  background: var(--nuit);
+  border-color: var(--nuit);
+}
+
+.btn-fantome {
+  background: transparent;
+  border-color: var(--trait-fort);
+  color: var(--texte);
+}
+
+.btn-fantome:hover,
+.btn-fantome:focus {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-reperes {
+  border-top: 1px solid var(--trait);
+}
+
+.hero-reperes dt {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.hero-reperes dd {
+  letter-spacing: 0.12em;
+}
+
+/* La carte qui chevauche la photo, comme le formulaire du modele */
+.hero-carte {
+  position: absolute;
+  right: clamp(24px, 5vw, 74px);
+  bottom: 34px;
+  z-index: 4;
+  width: 300px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  box-shadow: 0 26px 50px -34px rgba(74, 16, 25, 0.8);
+}
+
+.hero-carte-tete {
+  padding: 18px 22px 14px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.hero-carte-tete strong {
+  display: block;
+  font-family: var(--police-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-carte-tete span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-carte ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 22px 10px;
+}
+
+.hero-carte li + li {
+  border-top: 1px solid var(--trait);
+}
+
+.hero-carte a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  font-family: var(--police-ui);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.hero-carte a:hover,
+.hero-carte a:focus {
+  color: var(--accent);
+}
+
+.hero-carte a svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.hero-carte-pied {
+  padding: 12px 22px 16px;
+  border-top: 1px solid var(--trait);
+  font-size: 0.72rem;
+  color: var(--texte-doux);
+  line-height: 1.5;
+}
+
+/* ---------- 20.4 Les cinq piliers sous l'accueil ---------- */
+.piliers {
+  border-top: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+  background: var(--carte);
+}
+
+.piliers .conteneur {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pilier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 26px 14px;
+  text-align: center;
+  border-left: 1px solid var(--trait);
+}
+
+.pilier:first-child {
+  border-left: 0;
+}
+
+.pilier svg {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+
+.pilier span {
+  font-family: var(--police-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--texte);
+  line-height: 1.35;
+}
+
+/* ---------- 20.5 Bloc de presentation et cartes de chiffres ---------- */
+.bienvenue {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.bienvenue-figure {
+  margin: 0;
+  position: relative;
+  border: 1px solid var(--trait);
+  padding: 10px;
+  background: var(--carte);
+}
+
+.bienvenue-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.bienvenue-texte h2 {
+  max-width: 20ch;
+}
+
+.bienvenue-texte p {
+  max-width: 52ch;
+}
+
+.bienvenue-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 26px 0 0;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+}
+
+.stat svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.stat b {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--texte);
+  line-height: 1;
+}
+
+.stat span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--police-ui);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  line-height: 1.3;
+}
+
+/* ---------- 20.6 Les quatre cycles en cartes illustrees ---------- */
+.cycle {
+  padding: 0 0 20px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  overflow: hidden;
+}
+
+.cycle::before {
+  display: none;
+}
+
+.cycle:hover,
+.cycle:focus {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.cycle-fig {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--trait);
+}
+
+.cycle-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--courbe);
+}
+
+.cycle:hover .cycle-fig img {
+  transform: scale(1.05);
+}
+
+.cycle-badge {
+  position: absolute;
+  left: 16px;
+  bottom: -21px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  color: #fff;
+  border: 3px solid var(--carte);
+  border-radius: 50%;
+}
+
+.cycle-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cycle-num {
+  display: none;
+}
+
+.cycle h3,
+.cycle p,
+.cycle-duree {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.cycle h3 {
+  margin: 34px 0 8px;
+  font-family: var(--police-titre);
+  font-size: 1.12rem;
+}
+
+.cycle p {
+  margin: 0 0 18px;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+.cycle-duree {
+  border-top: 0;
+  padding-top: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+/* ---------- 20.7 Bandeau sombre des chiffres ---------- */
+.chiffres {
+  background: var(--nuit);
+  padding: 40px 0;
+}
+
+.chiffres .conteneur {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.chiffre {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 18px;
+  border-left: 1px solid rgba(251, 247, 239, 0.18);
+}
+
+.chiffre:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.chiffre svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-2);
+  flex-shrink: 0;
+}
+
+.chiffre-valeur {
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.chiffre-valeur small {
+  color: rgba(251, 247, 239, 0.6);
+}
+
+.chiffre p {
+  margin: 2px 0 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(251, 247, 239, 0.62);
+  line-height: 1.3;
+}
+
+/* ---------- 20.8 Bloc final : mot du directeur, annonces, visite ---------- */
+.bloc-final {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.9fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mot {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+}
+
+.mot blockquote {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--texte);
+}
+
+.mot blockquote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  line-height: 0.6;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+}
+
+.mot figcaption {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--trait);
+  font-family: var(--police-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.mot figcaption span {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.annonces {
+  padding: 26px 24px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+}
+
+.annonces h3 {
+  font-family: var(--police-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte);
+  padding-bottom: 12px;
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.annonces ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.annonces li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.annonces li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.annonce-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--police-ui);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.annonce-titre {
+  display: block;
+  font-family: var(--police-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texte);
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.annonce-titre:hover,
+.annonce-titre:focus {
+  color: var(--accent);
+}
+
+.annonce-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  color: var(--texte-doux);
+}
+
+.visite {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.visite h3 {
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.visite p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.86rem;
+  margin: 0 0 20px;
+}
+
+.visite .btn {
+  margin-top: auto;
+  justify-content: center;
+  background: #fff;
+  border-color: #fff;
+  color: var(--accent);
+  align-self: flex-start;
+}
+
+.visite .btn:hover,
+.visite .btn:focus {
+  background: var(--nuit);
+  border-color: var(--nuit);
+  color: #fff;
+}
+
+/* ---------- 20.9 Pied de page ---------- */
+.pied {
+  background: var(--nuit);
+  padding: 58px 0 0;
+}
+
+.pied h2 {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: #fff;
+  border-bottom: 1px solid rgba(251, 247, 239, 0.2);
+}
+
+.pied-marque strong {
+  font-family: var(--police-titre);
+  font-weight: 700;
+}
+
+.pied-marque span {
+  font-family: var(--police-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-2);
+}
+
+.pied a:hover,
+.pied a:focus {
+  color: var(--accent-2);
+}
+
+.pied-reseaux {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pied-reseaux a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(251, 247, 239, 0.28);
+  border-radius: 50%;
+  color: var(--sur-nuit);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pied-reseaux a:hover,
+.pied-reseaux a:focus {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--nuit);
+}
+
+.pied-reseaux svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- 20.10 Ajustements du contenu ancien ---------- */
+.page-contenu table th {
+  background: var(--fond-2);
+  color: var(--texte);
+  border-color: var(--trait);
+}
+
+.page-contenu .list-marked > li::before {
+  background: var(--accent);
+  border-radius: 50%;
+  transform: none;
+  width: 6px;
+  height: 6px;
+  top: 10px;
+}
+
+.entete-page {
+  background-color: var(--nuit);
+}
+
+.entete-page h1 {
+  color: #fff;
+}
+
+.entete-page .fil span[aria-current],
+.entete-page .fil a:hover {
+  color: var(--accent-2);
+}
+
+/* ---------- 20.11 Adaptations ---------- */
+@media (max-width: 1100px) {
+  .bienvenue {
+    grid-template-columns: 1fr;
+  }
+
+  .bloc-final {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .visite {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-carte {
+    position: static;
+    width: auto;
+    margin: 0 24px 24px;
+  }
+
+  .piliers .conteneur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilier:nth-child(3) {
+    border-left: 0;
+  }
+
+  .pilier:nth-child(n + 3) {
+    border-top: 1px solid var(--trait);
+  }
+
+  .chiffres .conteneur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0;
+  }
+
+  .chiffre:nth-child(3),
+  .chiffre:nth-child(5) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .bloc-final {
+    grid-template-columns: 1fr;
+  }
+
+  .bienvenue-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .piliers .conteneur {
+    grid-template-columns: 1fr;
+  }
+
+  .pilier {
+    border-left: 0;
+    border-top: 1px solid var(--trait);
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 16px 2px;
+  }
+
+  .pilier:first-child {
+    border-top: 0;
+  }
+
+  .entete-action {
+    display: none;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycle,
+  .cycle-fig img,
+  .entete-action,
+  .pied-reseaux a {
+    transition: none;
+  }
+}
